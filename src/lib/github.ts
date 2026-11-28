@@ -92,7 +92,9 @@ export type LatestCommit = { repo: string; message: string; date: string; url: s
 
 export async function getLatestCommit(): Promise<LatestCommit | null> {
   "use cache";
-  cacheLife("hours");
+  // the shortest life in the layout, so it sets every page's revalidate: a new commit shows within ~10 min
+  // (the "hours" profile left it an hour or more behind). Two API calls per refresh stay far under the rate limit.
+  cacheLife({ stale: 60, revalidate: 600, expire: 3600 });
   try {
     const reposRes = await gh(`/users/${user}/repos?per_page=5&type=owner&sort=pushed`);
     if (!reposRes.ok) return null;
