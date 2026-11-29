@@ -1,6 +1,8 @@
-import { education, experience, orgName, languages, skills, type Entry } from "@/content/cv";
+import Link from "next/link";
+import { cvProjects, education, experience, orgName, languages, skills, type Entry } from "@/content/cv";
+import { projects } from "@/content/projects";
+import { localePath, type Locale } from "@/i18n/config";
 import { site } from "@/content/site";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { SectionHead } from "./section-head";
 import { F1Card } from "./f1-card";
@@ -46,6 +48,16 @@ export function CvSection({ dict, locale, id, as = "h1" }: Props) {
           {t.download} <span aria-hidden="true">↓</span>
         </a>
         <div className="grid gap-10 md:grid-cols-2">
+          {/* standalone /cv only: on the home page the Work section right above already shows them */}
+          {as === "h1" && (
+            <div className="md:col-span-2">
+              <Block as={sub} title={t.projects}>
+                <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+                  <Projects locale={locale} />
+                </div>
+              </Block>
+            </div>
+          )}
           <Block as={sub} title={t.experience}>
             <Entries items={experience} locale={locale} present={t.present} />
           </Block>
@@ -76,6 +88,40 @@ function Block({ as: Tag, title, children }: { as: "h2" | "h3"; title: string; c
       <div className="flex flex-col gap-2">{children}</div>
     </div>
   );
+}
+
+// The PDF's project list (cv.ts) with the site's own summary; the name opens the case study.
+function Projects({ locale }: { locale: Locale }) {
+  return cvProjects.map((cp) => {
+    const p = projects.find((x) => x.name === cp.name);
+    return (
+      <div key={cp.name} className="min-w-0">
+        <p className="m-0 font-medium">
+          {p ? (
+            <Link href={localePath(locale, `/work/${p.slug}`)} className="underline decoration-line underline-offset-4 transition-colors hover:decoration-ink">
+              {cp.name}
+            </Link>
+          ) : (
+            cp.name
+          )}
+        </p>
+        <p className="m-0">{cp.role[locale]}</p>
+        <p className="m-0 text-label text-muted">
+          {cp.period[locale].replace(" – ", " → ")}
+          {cp.link && (
+            <>
+              {" · "}
+              <a href={`https://${cp.link}`} className="transition-colors hover:text-ink">
+                {cp.link}&nbsp;<span aria-hidden="true" className="ext-arrow">↗</span>
+              </a>
+            </>
+          )}
+        </p>
+        {p && <p className="m-0 text-card text-muted">{p.summary[locale]}</p>}
+        <p className="m-0 mt-1 text-card text-muted"><BrandList labels={cp.stack} /></p>
+      </div>
+    );
+  });
 }
 
 function Entries({ items, locale, present }: { items: Entry[]; locale: Locale; present: string }) {
