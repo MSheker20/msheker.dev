@@ -100,7 +100,6 @@ export default async function Home() {
               href={localePath(locale, "/work/alterf1")}
               bar="alterf1"
               name={alterf1.name}
-              badge={dict.home.wip}
               summary={alterf1.summary[locale]}
               stack={alterf1.stack}
             >

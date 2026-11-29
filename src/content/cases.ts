@@ -160,7 +160,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "alterf1",
     role: { en: "Solo", tr: "Tek geliştirici" },
-    period: { en: "2026 → in progress", tr: "2026 → devam ediyor" },
+    period: { en: "2026 → ongoing", tr: "2026 → devam ediyor" },
     problem: {
       en: "Points systems changed many times since 1950. Would the same driver still be champion if a season were scored under another era's rules? In 1988, under 1991 rules, Prost beats Senna.",
       tr: "Puanlama sistemi 1950'den bu yana defalarca değişti. Bir sezon başka bir dönemin kurallarıyla puanlansa şampiyon yine aynı pilot mu olurdu? 1988'i 1991 kurallarıyla puanlayınca Senna değil Prost şampiyon.",
@@ -195,19 +195,16 @@ export const cases: CaseStudy[] = [
         },
       },
     ],
-    next: {
-      en: "The repository is public with CI. It runs locally with Docker Compose; it isn't deployed yet.",
-      tr: "Repo herkese açık ve CI'ı kurulu. Docker Compose ile yerelde çalışıyor; henüz yayında değil.",
+    outcome: {
+      en: "Live at alterf1.msheker.dev · English and Turkish · keyboard and screen reader friendly. After CI passes on main, a workflow pushes the images and restarts the server's Docker Compose stack behind Caddy. Every Monday another workflow pins the new F1DB release and opens a pull request that the history tests check first.",
+      tr: "alterf1.msheker.dev adresinde canlıda · Türkçe ve İngilizce · klavye ve ekran okuyucuyla kullanılabilir. main'de CI geçince bir iş akışı imajları yayınlayıp sunucudaki Docker Compose yığınını Caddy arkasında yeniden başlatıyor. Her pazartesi başka bir iş akışı yeni F1DB sürümünü sabitleyip pull request açıyor; birleştirmeden önce tarih testleri koşuyor.",
     },
-    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript"],
-    terminal: {
-      bar: "alterf1",
-      script: [
-        { cmd: "curl /api/v1/seasons/1988/standings?system=1991" },
-        { out: "real champion: Ayrton Senna (90)", muted: true },
-        { out: "under 1991 rules: Alain Prost (112)" },
-      ],
-    },
+    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Docker"],
+    // From the AlterF1 repo's docs/ (README images), 2026-11-29.
+    shots: [
+      { src: "/work/alterf1/home.png", alt: { en: "AlterF1 home page: the 1986 season under the real 1961 rules, Prost first", tr: "AlterF1 ana sayfası: 1986 sezonu gerçek 1961 kurallarıyla, Prost birinci" }, width: 1440, height: 900 },
+      { src: "/work/alterf1/season-2008.png", alt: { en: "The 2008 season under 1991 rules: Massa champion instead of Hamilton", tr: "2008 sezonu 1991 kurallarıyla: Hamilton yerine Massa şampiyon" }, width: 1440, height: 900 },
+    ],
   },
 ];
 

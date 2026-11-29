@@ -71,10 +71,10 @@ just coding.
 **Yığın:** Go 1.27 · Gin · GORM · PostgreSQL 17 · React 19 · TypeScript · TanStack Query · Tailwind 4 · SSE · Gemini · Docker · nginx · Azure Container Apps
 **Görseller:** CovertGift reposundaki `docs/screenshots/` (5 adet)
 
-### 02 · AlterF1 (devam ediyor) ✅ (EN ve TR, 2026-11-20)
+### 02 · AlterF1 (canlıda) ✅ (EN ve TR, 2026-11-20; yayın 2026-11-29)
 **Tek satır:** What if 1988 had been scored under 1991 rules? Every F1 season since 1950, replayed under five historical points systems.
 
-**Durum (2026-11-27, README'den güncellendi):** Yerelde çalışıyor, henüz yayında değil; sitede "in progress" rozetiyle. Repo herkese açık.
+**Durum (2026-11-29):** Canlıda, https://alterf1.msheker.dev. Rozet kalktı; vaka sayfasında "Live" butonu, iki ekran görüntüsü ve dağıtım/F1DB güncellemesini anlatan sonuç metni var. Repo herkese açık.
 **Ne yapıyor:** Her sezonu 5 sistemle (1950, 1961, 1991, 2003, 2010) yeniden puanlıyor; her sistem kendi döneminde o sezonun birebir kurallarını uyguluyor. Pilotlar ve takımlar (şasi + motor) şampiyonası, URL'de paylaşılabilen senaryolar, karşılaştırma matrisi ve puan grafiği. Kendi döneminin sistemiyle her sezon gerçek sıralamayı veriyor (testli). Metnin tamamı `src/content/cases.ts`.
 **Yığın:** Java · Spring Boot · PostgreSQL · React · TypeScript
 **Siteye fikir:** Küçük bir etkileşimli tablo. Ziyaretçi puanlama yılını seçer, sıralama yeniden dizilir. F1 ilgini ve veri tarafını aynı anda gösterir.

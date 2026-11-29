@@ -100,12 +100,13 @@ export const cvProjects: CvProject[] = [
   {
     name: "AlterF1",
     role: { en: "Solo developer", tr: "Tek geliştirici" },
-    period: { en: "2026 – in progress", tr: "2026 – devam ediyor" },
-    stack: ["Java", "Spring Boot", "PostgreSQL", "React"],
+    period: { en: "2026 – present", tr: "2026 – devam ediyor" },
+    link: "alterf1.msheker.dev",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "Docker"],
     bullets: [
       {
-        en: "Replays every Formula 1 season since 1950 under five historical points systems, drivers' and constructors' championships, served by a Spring Boot REST API.",
-        tr: "1950'den bu yana her Formula 1 sezonunu beş tarihi puanlama sistemiyle yeniden puanlıyor; pilotlar ve takımlar şampiyonası, Spring Boot REST API ile.",
+        en: "Live: replays every Formula 1 season since 1950 under five historical points systems, drivers' and constructors' championships, served by a Spring Boot REST API.",
+        tr: "Canlıda: 1950'den bu yana her Formula 1 sezonunu beş tarihi puanlama sistemiyle yeniden puanlıyor; pilotlar ve takımlar şampiyonası, Spring Boot REST API ile.",
       },
       {
         en: "Tested against history: under its own era's system, every season reproduces the real standings (integration tests on real F1 data with Testcontainers).",
