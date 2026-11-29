@@ -64,8 +64,8 @@ export const languages = [
 // ---- PDF CV only (ATS one-page standard, D-013). Source: docs/CONTENT.md §1, §4 and docs/COPY.md §6.
 
 export const cvSummary = {
-  en: "Third-year Computer Engineering student at Pamukkale University. Builds web apps end to end, from the API to the interface, and deploys them. Most recent: CovertGift, a live, tested, bilingual full-stack app on Azure.",
-  tr: "Pamukkale Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisi. Web uygulamalarını API'den arayüze uçtan uca yazıyor ve canlıya alıyor. Son projesi CovertGift: Azure'da çalışan, testli ve iki dilli bir full-stack uygulama.",
+  en: "Third-year Computer Engineering student at Pamukkale University. Builds web apps end to end, from the API to the interface, and deploys them. Live projects: CovertGift, a tested, bilingual full-stack app on Azure, and AlterF1, a Spring Boot and React app that replays every F1 season under historical points systems.",
+  tr: "Pamukkale Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisi. Web uygulamalarını API'den arayüze uçtan uca yazıyor ve canlıya alıyor. Canlıdaki projeleri: Azure'da çalışan, testli ve iki dilli full-stack uygulama CovertGift ve her F1 sezonunu tarihi puanlama sistemleriyle yeniden hesaplayan Spring Boot + React uygulaması AlterF1.",
 };
 
 type L = { en: string; tr: string };
