@@ -50,7 +50,7 @@ Sitenin tüm metni ve verisi buradan üretilecek.
 - Durum: ✅ öne çıkan 3. proje (2026-12-06); **canlıda: https://sorla.msheker.dev** · repo https://github.com/MSheker20/Sorla (**şimdilik private**: sitedeki repo linki ziyaretçiye 404 verir)
 - Yıl: Kasım 2026 → · Go + Gin · PostgreSQL · React 19 + TypeScript · SSE · Docker Compose + Caddy (ilkbyte VPS)
 - Kaynak: Sorla repo'sunun CLAUDE.md, ROADMAP.md, PROJECT_CONTEXT.md ve DEVLOG.md dosyaları (2026-12-06). Okullar ve topluluklar için çok gruplu canlı bilgi yarışması; 4 ekran (stüdyo, display, host, play); cevap sızıntısı yasağı, sunucu saati, değişmez puan kaydı. Metnin tamamı `src/content/cases.ts`.
-- Görseller: TODO, kullanıcı gönderecek (display katılım ekranı, skor tablosu, mobil ana sayfa); şimdilik vaka sayfası görselsiz, ana sayfa kartında `/play/state` terminali.
+- ✅ Görseller: Sorla README'sindeki `docs/screenshots/` (10-display-reveal, 09-host-panel, 03-studio-editor → `public/work/sorla/`, küçültülmüş, 2026-12-06); ana sayfa kartında `/play/state` terminali kalıyor. README'ye göre çok hesaplı yapı eklendi (her okul/kulüp kendi hesabı).
 
 ### Diğer (arşiv listesi, öne çıkmayacak) 🔎
 - ✅ Zikirmatik, Sınav Sistemi V2 ve Okul Otomasyonu sitede gösterilmeyecek (2026-11-20)

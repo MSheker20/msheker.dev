@@ -246,11 +246,16 @@ export const cases: CaseStudy[] = [
       },
     ],
     outcome: {
-      en: "Live at sorla.msheker.dev · Turkish and English · 2 to 20 groups, open entry with a PIN or ready-made teams with knockout stages. Docker Compose on a VPS behind Caddy, with versioned SQL migrations and backups.",
-      tr: "sorla.msheker.dev adresinde canlıda · Türkçe ve İngilizce · 2–20 grup; PIN'le açık giriş ya da elemeli etaplarla hazır gruplar. Bir VPS'te Caddy arkasında Docker Compose; sürümlü SQL migration ve yedekle.",
+      en: "Live at sorla.msheker.dev · Turkish and English · 2 to 20 groups, open entry with a PIN or ready-made teams with knockout stages · every school or club works in its own account. Docker Compose on a VPS behind Caddy, with versioned SQL migrations and backups.",
+      tr: "sorla.msheker.dev adresinde canlıda · Türkçe ve İngilizce · 2–20 grup; PIN'le açık giriş ya da elemeli etaplarla hazır gruplar · her okul ya da kulüp kendi hesabında çalışıyor. Bir VPS'te Caddy arkasında Docker Compose; sürümlü SQL migration ve yedekle.",
     },
     stack: ["Go", "Gin", "PostgreSQL", "React", "TypeScript", "SSE", "Docker"],
-    // TODO: screenshots from the user (display, play, host, studio) go to public/work/sorla/.
+    // From the Sorla repo's docs/screenshots (README images, e2e-generated), 2026-12-06; resized.
+    shots: [
+      { src: "/work/sorla/display-reveal.png", alt: { en: "Sorla's projector screen after the reveal: Jupiter marked correct, each group's answer and points shown", tr: "Sorla salon ekranı, cevap açıldıktan sonra: Jüpiter doğru, her grubun cevabı ve aldığı puan görünüyor" }, width: 1920, height: 1080 },
+      { src: "/work/sorla/host-panel.png", alt: { en: "Host panel: question, countdown, lock and reveal controls, live answers per group", tr: "Host paneli: soru, geri sayım, kilitle ve cevabı aç düğmeleri, grupların canlı cevapları" }, width: 1440, height: 900 },
+      { src: "/work/sorla/studio-editor.png", alt: { en: "Studio question editor: options, correct answer, time, points, audio and image", tr: "Stüdyo soru düzenleyici: şıklar, doğru cevap, süre, puan, ses ve görsel" }, width: 1440, height: 900 },
+    ],
   },
 ];
 
