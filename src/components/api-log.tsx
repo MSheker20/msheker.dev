@@ -61,9 +61,10 @@ export function ApiLog() {
   }, [count, reduced]);
 
   return (
+    // overflow-anchor: lines shift every tick; as the scroll anchor they would drag the page along
     <pre
       ref={box}
-      className="m-0 flex h-[calc(100%-37px)] flex-col justify-end overflow-hidden px-4 pt-3.5 pb-4 font-mono text-[10px] leading-[1.6] whitespace-pre md:text-[12.5px]"
+      className="m-0 [overflow-anchor:none] flex h-[calc(100%-37px)] flex-col justify-end overflow-hidden px-4 pt-3.5 pb-4 font-mono text-[10px] leading-[1.6] whitespace-pre md:text-[12.5px]"
       onMouseEnter={() => (hover.current = true)}
       onMouseLeave={() => (hover.current = false)}
       aria-hidden="true"
