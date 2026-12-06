@@ -46,6 +46,12 @@ Sitenin tüm metni ve verisi buradan üretilecek.
 - Fikir: "2024 sezonu 1991 puanlama sistemiyle oynansaydı kim şampiyon olurdu?" Gerçek F1 sonuçlarına 5 tarihi puanlama sistemini uygulayıp alternatif şampiyonaları hesaplıyor; REST API ile JSON çıktı veriyor.
 - ✅ Ana sayfa kartında terminal (gerçek 1988 sonucu) kalıyor; vaka sayfasında README'deki ekran görüntüleri (`docs/home.png`, `docs/season-2008.png` → `public/work/alterf1/`, 2026-11-29)
 
+### Sorla (canlıda) ✅
+- Durum: ✅ öne çıkan 3. proje (2026-12-06); **canlıda: https://sorla.msheker.dev** · repo https://github.com/MSheker20/Sorla (**şimdilik private**: sitedeki repo linki ziyaretçiye 404 verir)
+- Yıl: Kasım 2026 → · Go + Gin · PostgreSQL · React 19 + TypeScript · SSE · Docker Compose + Caddy (ilkbyte VPS)
+- Kaynak: Sorla repo'sunun CLAUDE.md, ROADMAP.md, PROJECT_CONTEXT.md ve DEVLOG.md dosyaları (2026-12-06). Okullar ve topluluklar için çok gruplu canlı bilgi yarışması; 4 ekran (stüdyo, display, host, play); cevap sızıntısı yasağı, sunucu saati, değişmez puan kaydı. Metnin tamamı `src/content/cases.ts`.
+- Görseller: TODO, kullanıcı gönderecek (display katılım ekranı, skor tablosu, mobil ana sayfa); şimdilik vaka sayfası görselsiz, ana sayfa kartında `/play/state` terminali.
+
 ### Diğer (arşiv listesi, öne çıkmayacak) 🔎
 - ✅ Zikirmatik, Sınav Sistemi V2 ve Okul Otomasyonu sitede gösterilmeyecek (2026-11-20)
 - Programlama Dilleri Lab (C++, 2026) · özel

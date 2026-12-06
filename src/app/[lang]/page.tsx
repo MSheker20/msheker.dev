@@ -24,6 +24,7 @@ export default async function Home() {
   const strong = dict.home.statementStrong.split(" ");
   const covertgift = projects.find((p) => p.slug === "covertgift")!;
   const alterf1 = projects.find((p) => p.slug === "alterf1")!;
+  const sorla = projects.find((p) => p.slug === "sorla")!;
 
   const jsonLd = JSON.stringify(personJsonLd(dict.home.statementStrong.replace(/\.$/, ""))).replace(/</g, "\\u003c");
 
@@ -111,6 +112,24 @@ export default async function Home() {
                 ]}
               />
             </ProjectCard>
+            <div className="lg:col-span-2">
+              <ProjectCard
+                href={localePath(locale, "/work/sorla")}
+                bar="sorla · play/state"
+                name={sorla.name}
+                summary={sorla.summary[locale]}
+                stack={sorla.stack}
+              >
+                {/* PlayState fields per Sorla's spec §8.10: no question text ever, the answer only after reveal */}
+                <TypedTerminal
+                  script={[
+                    { cmd: "curl /api/v1/play/state" },
+                    { out: 'question: { options: ["A", "B", "C", "D"] }', muted: true },
+                    { out: "correct_option_id: absent until the host reveals" },
+                  ]}
+                />
+              </ProjectCard>
+            </div>
           </div>
         </div>
       </section>

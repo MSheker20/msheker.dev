@@ -114,4 +114,25 @@ export const cvProjects: CvProject[] = [
       },
     ],
   },
+  {
+    name: "Sorla",
+    role: { en: "Solo developer", tr: "Tek geliştirici" },
+    period: { en: "Nov 2026 – present", tr: "Kasım 2026 – devam ediyor" },
+    link: "sorla.msheker.dev",
+    stack: ["Go", "Gin", "PostgreSQL", "React", "TypeScript", "SSE", "Docker"],
+    bullets: [
+      {
+        en: "Live multi-group quiz platform: studio, projector display, host and phone screens kept in sync over SSE; Turkish and English.",
+        tr: "Canlı çok gruplu bilgi yarışması platformu: stüdyo, projeksiyon, sunucu ve telefon ekranları SSE ile senkron; Türkçe ve İngilizce.",
+      },
+      {
+        en: "Server-side game state machine on server time: idempotent host actions, optimistic locking, answers outside the window rejected.",
+        tr: "Sunucu saatine bağlı, sunucu tarafında oyun durum makinesi: idempotent host eylemleri, iyimser kilit, pencere dışı cevap reddi.",
+      },
+      {
+        en: "No answer leaks: the correct answer reaches no player or display response, SSE event or log before the reveal, guarded by integration tests.",
+        tr: "Cevap sızmıyor: doğru cevap açılmadan önce hiçbir oyuncu ya da display yanıtına, SSE olayına veya loga ulaşmıyor; entegrasyon testleriyle korunuyor.",
+      },
+    ],
+  },
 ];

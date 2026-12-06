@@ -39,4 +39,17 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "PostgreSQL", "React"],
     links: { live: "https://alterf1.msheker.dev", repo: "https://github.com/MSheker20/AlterF1" },
   },
+  {
+    slug: "sorla",
+    name: "Sorla",
+    year: "2026",
+    status: "live",
+    featured: true,
+    summary: {
+      en: "A live team quiz for classrooms, halls and stages. Groups answer on their phones, the questions go up on the big screen, and the host runs it all from one desk.",
+      tr: "Sınıfta, salonda, sahnede canlı grup yarışması. Gruplar telefonlarından cevaplar, sorular salon ekranında görünür, sunucu akışı tek masadan yönetir.",
+    },
+    stack: ["Go", "PostgreSQL", "React", "SSE", "Docker"],
+    links: { live: "https://sorla.msheker.dev", repo: "https://github.com/MSheker20/Sorla" },
+  },
 ];

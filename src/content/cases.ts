@@ -206,6 +206,52 @@ export const cases: CaseStudy[] = [
       { src: "/work/alterf1/season-2008.png", alt: { en: "The 2008 season under 1991 rules: Massa champion instead of Hamilton", tr: "2008 sezonu 1991 kurallarıyla: Hamilton yerine Massa şampiyon" }, width: 1440, height: 900 },
     ],
   },
+  {
+    // Source: the Sorla repo's CLAUDE.md, ROADMAP.md, docs/PROJECT_CONTEXT.md and DEVLOG.md (2026-12-06).
+    slug: "sorla",
+    role: { en: "Solo, from spec to deployment", tr: "Tek geliştirici, şartnameden dağıtıma" },
+    period: { en: "Nov 2026 → ongoing", tr: "Kasım 2026 → devam ediyor" },
+    problem: {
+      en: "Quiz nights at schools and clubs run on slides and raised hands. Several groups, one projector and a presenter need a live game where nobody can peek at the answer and nobody can argue about the clock.",
+      tr: "Okul ve topluluk yarışmaları slaytla ve el kaldırarak yürüyor. Birkaç grup, bir projeksiyon ve bir sunucu için cevabı kimsenin göremediği, süreye kimsenin itiraz edemediği canlı bir oyun gerekiyor.",
+    },
+    decisions: [
+      {
+        title: { en: "Four screens, one game", tr: "Dört ekran, tek oyun" },
+        body: {
+          en: "Studio for content, display for the projector, host for the presenter on a PC or a phone, play for each group. A quiz is content that never ends; every Play opens a new game with a frozen copy of its questions.",
+          tr: "İçerik için stüdyo, projeksiyon için display, PC'de ya da telefonda sunucu için host, her grup için play. Quiz hiç bitmeyen içerik; her Oyna, soruların dondurulmuş kopyasıyla yeni bir oyun açıyor.",
+        },
+      },
+      {
+        title: { en: "No answer leaks", tr: "Cevap sızmıyor" },
+        body: {
+          en: "Until the host reveals it, the correct answer is in no play or display response, SSE event or log line. Phones never get the question text at all, only lettered buttons. Separate response types and integration tests guard it.",
+          tr: "Sunucu açana kadar doğru cevap hiçbir play ya da display yanıtında, SSE olayında veya log satırında yok. Telefonlar soru metnini hiç almıyor, yalnız harfli düğmeler. Ayrı yanıt tipleri ve entegrasyon testleri bunu koruyor.",
+        },
+      },
+      {
+        title: { en: "The server owns the clock", tr: "Saat sunucuda" },
+        body: {
+          en: "Countdowns and the answer window run on server timestamps; a phone's clock decides nothing. The game's state machine lives on the server, double taps are idempotent and two host devices settle conflicts by version.",
+          tr: "Geri sayım ve cevap penceresi sunucu zaman damgalarıyla işliyor; telefonun saati hiçbir karara girmiyor. Oyunun durum makinesi sunucuda, çift tıklama idempotent, iki host cihazının çakışmasını sürüm numarası çözüyor.",
+        },
+      },
+      {
+        title: { en: "Scores as an append-only log", tr: "Puan değişmez bir kayıt" },
+        body: {
+          en: "Corrections and reversals add new score events; no row is ever edited or deleted. Results, answers and the score log export as CSV with formula-injection protection.",
+          tr: "Düzeltme ve geri alma yeni puan olayı ekliyor; hiçbir satır güncellenmiyor ya da silinmiyor. Sonuçlar, cevaplar ve puan kaydı formül enjeksiyonuna karşı korumalı CSV olarak indiriliyor.",
+        },
+      },
+    ],
+    outcome: {
+      en: "Live at sorla.msheker.dev · Turkish and English · 2 to 20 groups, open entry with a PIN or ready-made teams with knockout stages. Docker Compose on a VPS behind Caddy, with versioned SQL migrations and backups.",
+      tr: "sorla.msheker.dev adresinde canlıda · Türkçe ve İngilizce · 2–20 grup; PIN'le açık giriş ya da elemeli etaplarla hazır gruplar. Bir VPS'te Caddy arkasında Docker Compose; sürümlü SQL migration ve yedekle.",
+    },
+    stack: ["Go", "Gin", "PostgreSQL", "React", "TypeScript", "SSE", "Docker"],
+    // TODO: screenshots from the user (display, play, host, studio) go to public/work/sorla/.
+  },
 ];
 
 export function getCase(slug: string) {
