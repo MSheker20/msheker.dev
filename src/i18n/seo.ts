@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { defaultLocale, localePath, locales, type Locale } from "./config";
 
 /** Every indexable path, without a locale prefix. */
-export const routes = ["/", "/work", "/work/covertgift", "/work/alterf1", "/about", "/cv", "/contact"] as const;
+export const routes = ["/", "/work", "/work/covertgift", "/work/alterf1", "/work/sorla", "/about", "/cv", "/contact"] as const;
 
 /** Canonical URL for this locale plus hreflang links to every language version. */
 export function alternates(locale: Locale, path = "/"): Metadata["alternates"] {
