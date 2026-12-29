@@ -47,10 +47,10 @@ Sitenin tüm metni ve verisi buradan üretilecek.
 - ✅ Ana sayfa kartında terminal (gerçek 1988 sonucu) kalıyor; vaka sayfasında README'deki ekran görüntüleri (`docs/home.png`, `docs/season-2008.png` → `public/work/alterf1/`, 2026-11-29)
 
 ### Sorla (canlıda) ✅
-- Durum: ✅ öne çıkan 3. proje (2026-12-06); **canlıda: https://sorla.msheker.dev** · repo https://github.com/MSheker20/Sorla (**şimdilik private**: sitedeki repo linki ziyaretçiye 404 verir)
+- Durum: ✅ öne çıkan 3. proje (2026-12-06); **canlıda: https://sorla.msheker.dev** · repo https://github.com/MSheker20/Sorla (herkese açık, 2026-12-29'da doğrulandı)
 - Yıl: Kasım 2026 → · Go + Gin · PostgreSQL · React 19 + TypeScript · SSE · Docker Compose + Caddy (ilkbyte VPS)
-- Kaynak: Sorla repo'sunun CLAUDE.md, ROADMAP.md, PROJECT_CONTEXT.md ve DEVLOG.md dosyaları (2026-12-06). Okullar ve topluluklar için çok gruplu canlı bilgi yarışması; 4 ekran (stüdyo, display, host, play); cevap sızıntısı yasağı, sunucu saati, değişmez puan kaydı. Metnin tamamı `src/content/cases.ts`.
-- ✅ Görseller: Sorla README'sindeki `docs/screenshots/` (10-display-reveal, 09-host-panel, 03-studio-editor → `public/work/sorla/`, küçültülmüş, 2026-12-06); ana sayfa kartında `/play/state` terminali kalıyor. README'ye göre çok hesaplı yapı eklendi (her okul/kulüp kendi hesabı).
+- Kaynak: Sorla repo'sunun CLAUDE.md, ROADMAP.md, PROJECT_CONTEXT.md ve DEVLOG.md dosyaları (2026-12-06). Okullar ve topluluklar için çok gruplu canlı bilgi yarışması; 4 ekran (stüdyo, display, host, play); cevap sızıntısı yasağı, sunucu saati, değişmez puan kaydı. 2026-12-29 güncellemesi (EXPLORE.md, DEVLOG ve 2026.12.21'e kadar sürüm notları): büyük final, Keşfet, canlı demo ve yardım, yedi tema, "O mu bu mu", 100 gruba kadar açık giriş; yük testi rakamları yerel ölçümdür. Metnin tamamı `src/content/cases.ts`.
+- ✅ Görseller: Sorla README'sindeki `docs/screenshots/` (10-display-reveal, 09-host-panel, 03-studio-editor → `public/work/sorla/`, küçültülmüş) ve yardım sayfasındaki final ve temalar resimleri (`frontend/public/yardim/tr/`), 2026-12-29'da yenilendi; ana sayfa kartında `/play/state` terminali kalıyor. README'ye göre çok hesaplı yapı eklendi (her okul/kulüp kendi hesabı).
 
 ### Diğer (arşiv listesi, öne çıkmayacak) 🔎
 - ✅ Zikirmatik, Sınav Sistemi V2 ve Okul Otomasyonu sitede gösterilmeyecek (2026-11-20)
