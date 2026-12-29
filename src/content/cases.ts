@@ -207,7 +207,7 @@ export const cases: CaseStudy[] = [
     ],
   },
   {
-    // Source: the Sorla repo's CLAUDE.md, ROADMAP.md, docs/PROJECT_CONTEXT.md and DEVLOG.md (2026-12-06).
+    // Source: the Sorla repo's CLAUDE.md, ROADMAP.md, docs/PROJECT_CONTEXT.md, EXPLORE.md, DEVLOG.md and release notes up to 2026.12.21 (2026-12-29).
     slug: "sorla",
     role: { en: "Solo, from spec to deployment", tr: "Tek geliştirici, şartnameden dağıtıma" },
     period: { en: "Nov 2026 → ongoing", tr: "Kasım 2026 → devam ediyor" },
@@ -240,21 +240,51 @@ export const cases: CaseStudy[] = [
       {
         title: { en: "Scores as an append-only log", tr: "Puan değişmez bir kayıt" },
         body: {
-          en: "Corrections and reversals add new score events; no row is ever edited or deleted. Results, answers and the score log export as CSV with formula-injection protection.",
-          tr: "Düzeltme ve geri alma yeni puan olayı ekliyor; hiçbir satır güncellenmiyor ya da silinmiyor. Sonuçlar, cevaplar ve puan kaydı formül enjeksiyonuna karşı korumalı CSV olarak indiriliyor.",
+          en: "Corrections and reversals add new score events; no row is ever edited or deleted. Results, answers and the score log download as one Excel file, where a team name starting with “=” stays text.",
+          tr: "Düzeltme ve geri alma yeni puan olayı ekliyor; hiçbir satır güncellenmiyor ya da silinmiyor. Sonuçlar, cevaplar ve puan kaydı tek Excel dosyasında iniyor; “=” ile başlayan bir grup adı formüle dönüşmüyor.",
+        },
+      },
+      {
+        title: { en: "A finale worth waiting for", tr: "Beklemeye değer bir final" },
+        body: {
+          en: "Scores go dark for the last three questions. The server leaves them out of the response, so there is nothing to find in the browser. Then the host opens the score race, third, second and first place one by one. If first place is tied, the host can run a round that only the tied teams answer.",
+          tr: "Son üç soruda puanlar kapanıyor. Sunucu puanı yanıta hiç koymadığı için tarayıcıda bulunacak bir şey yok. Sonra host puan yarışını, üçüncüyü, ikinciyi ve birinciyi sırayla açıyor. Birincilik eşitse yalnız eşit grupların cevapladığı bir tur oynatabiliyor.",
+        },
+      },
+      {
+        title: { en: "Shared quizzes, independent copies", tr: "Paylaşılan quiz, bağımsız kopya" },
+        body: {
+          en: "In Explore, accounts share quizzes for others to search, try and copy, whole or question by question. A copy never changes with its source. The preview leaves the correct answers out until they are asked for, and reports go to moderators.",
+          tr: "Keşfet'te hesaplar quizlerini paylaşıyor; başkaları arıyor, deniyor, tamamını ya da seçtiği soruları kopyalıyor. Kopya, kaynağı değişse de aynı kalıyor. Önizleme doğru cevapları istenmeden göndermiyor, bildirimler moderatörlere gidiyor.",
+        },
+      },
+      {
+        title: { en: "The demo is the real game", tr: "Demo, oyunun kendisi" },
+        body: {
+          en: "The live demo puts the real host and display screens side by side while four pretend teams answer. There is no separate demo interface to fall out of date. It stays out of the history and is deleted on exit; the server sweeps up any that are left behind.",
+          tr: "Canlı demo gerçek host ve salon ekranlarını yan yana açıyor, dört sahte grup cevap veriyor. Zamanla eskiyecek ayrı bir demo arayüzü yok. Geçmişe yazılmıyor, çıkınca siliniyor; geride kalanı sunucu temizliyor.",
+        },
+      },
+      {
+        title: { en: "Fewer wake-ups, faster phones", tr: "Az uyandırma, hızlı telefon" },
+        body: {
+          en: "With 100 virtual players, every answer made every phone refetch the game. Now an answer wakes only that team's phones, the host and the display, and simultaneous requests share one calculation. In my local load test, p95 answer time fell from 252 to 7 ms.",
+          tr: "100 sanal oyuncuda her cevap bütün telefonlara oyunu yeniden çektiriyordu. Artık cevap yalnız o grubun telefonlarını, host'u ve salon ekranını uyandırıyor; aynı anda gelen istekler tek hesabı paylaşıyor. Yerel yük testimde cevap süresi (p95) 252 ms'den 7 ms'ye indi.",
         },
       },
     ],
     outcome: {
-      en: "Live at sorla.msheker.dev · Turkish and English · 2 to 20 groups, open entry with a PIN or ready-made teams with knockout stages · every school or club works in its own account. Docker Compose on a VPS behind Caddy, with versioned SQL migrations and backups.",
-      tr: "sorla.msheker.dev adresinde canlıda · Türkçe ve İngilizce · 2–20 grup; PIN'le açık giriş ya da elemeli etaplarla hazır gruplar · her okul ya da kulüp kendi hesabında çalışıyor. Bir VPS'te Caddy arkasında Docker Compose; sürümlü SQL migration ve yedekle.",
+      en: "Live at sorla.msheker.dev · Turkish and English · up to 100 groups with a PIN, or 40 ready-made teams with knockout stages · seven themes with their own motion and sound · “This or That” votes between questions · a public help page with narrated videos · every school or club works in its own account. Docker Compose on a VPS behind Caddy, with versioned SQL migrations and backups.",
+      tr: "sorla.msheker.dev adresinde canlıda · Türkçe ve İngilizce · PIN'le 100 gruba kadar açık giriş ya da elemeli etaplarla 40 hazır grup · kendi hareketi ve sesi olan yedi tema · soru aralarında “O mu bu mu” oylaması · seslendirmeli videolarla herkese açık yardım sayfası · her okul ya da kulüp kendi hesabında çalışıyor. Bir VPS'te Caddy arkasında Docker Compose; sürümlü SQL migration ve yedekle.",
     },
     stack: ["Go", "Gin", "PostgreSQL", "React", "TypeScript", "SSE", "Docker"],
-    // From the Sorla repo's docs/screenshots (README images, e2e-generated), 2026-12-06; resized.
+    // From the Sorla repo's docs/screenshots (README images, e2e-generated; resized) and its help page images (grand-final, themes), 2026-12-29.
     shots: [
-      { src: "/work/sorla/display-reveal.png", alt: { en: "Sorla's projector screen after the reveal: Jupiter marked correct, each group's answer and points shown", tr: "Sorla salon ekranı, cevap açıldıktan sonra: Jüpiter doğru, her grubun cevabı ve aldığı puan görünüyor" }, width: 1920, height: 1080 },
+      { src: "/work/sorla/display-reveal.png", alt: { en: "Sorla's projector screen after the reveal: Jupiter marked correct, the groups that chose each option shown by name", tr: "Sorla salon ekranı, cevap açıldıktan sonra: Jüpiter doğru, her şıkta onu seçen grupların adı görünüyor" }, width: 1920, height: 1080 },
       { src: "/work/sorla/host-panel.png", alt: { en: "Host panel: question, countdown, lock and reveal controls, live answers per group", tr: "Host paneli: soru, geri sayım, kilitle ve cevabı aç düğmeleri, grupların canlı cevapları" }, width: 1440, height: 900 },
-      { src: "/work/sorla/studio-editor.png", alt: { en: "Studio question editor: options, correct answer, time, points, audio and image", tr: "Stüdyo soru düzenleyici: şıklar, doğru cevap, süre, puan, ses ve görsel" }, width: 1440, height: 900 },
+      { src: "/work/sorla/studio-editor.png", alt: { en: "Studio question editor: options, correct answer, time, points, media, theme and a live preview", tr: "Stüdyo soru düzenleyici: şıklar, doğru cevap, süre, puan, medya, tema ve canlı önizleme" }, width: 1440, height: 900 },
+      { src: "/work/sorla/grand-final.png", alt: { en: "Grand final: first place revealed, the winning team's color fills the screen", tr: "Büyük final: birinci açıldı, kazanan grubun rengi ekranı kaplıyor" }, width: 1280, height: 720 },
+      { src: "/work/sorla/themes.png", alt: { en: "Theme gallery in the studio with Cyberpunk, Retro arcade, TV studio and Space", tr: "Stüdyoda tema galerisi: Cyberpunk, Retro arcade, TV stüdyosu ve Uzay" }, width: 1280, height: 720 },
     ],
   },
 ];
