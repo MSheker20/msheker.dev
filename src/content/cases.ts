@@ -43,7 +43,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "covertgift",
     role: { en: "Solo, from design to deployment", tr: "Tek geliştirici, tasarımdan dağıtıma" },
-    period: { en: "Oct 2026 → ongoing", tr: "Ekim 2026 → devam ediyor" },
+    period: { en: "Oct → Dec 2026", tr: "Ekim → Aralık 2026" },
     problem: {
       en: "Group gifts get planned in WhatsApp groups. Links get lost, the budget stays vague, and worst of all, the surprise is easy to spoil.",
       tr: "Ortak hediye WhatsApp gruplarında planlanıyor. Linkler kayboluyor, bütçe belirsiz kalıyor ve en kötüsü sürpriz kolayca bozuluyor.",
@@ -73,14 +73,14 @@ export const cases: CaseStudy[] = [
       {
         title: { en: "Cost-aware hosting", tr: "Maliyet bilinci" },
         body: {
-          en: "Azure Container Apps. I shut the environment down when it's idle and added a “server is waking up” screen for cold starts.",
-          tr: "Azure Container Apps. Kullanılmadığında ortamı kapatıyorum; soğuk başlangıç için “sunucu uyanıyor” ekranı ekledim.",
+          en: "The full app ran on Azure Container Apps. I shut the environment down when it was idle and added a “server is waking up” screen for cold starts.",
+          tr: "Tam uygulama Azure Container Apps üzerinde çalıştı. Kullanılmadığında ortamı kapatıyordum; soğuk başlangıç için “sunucu uyanıyor” ekranı ekledim.",
         },
       },
     ],
     outcome: {
-      en: "Live · {commits} commits · {tests} Go test files · TR/EN · light and dark themes · mobile.",
-      tr: "Canlıda · {commits} commit · {tests} Go test dosyası · TR/EN · açık ve koyu tema · mobil.",
+      en: "Development ended in December 2026. The full app ran on Azure until then; covertgift.msheker.dev is now a serverless demo on Vercel with made-up data, and the whole codebase, Go API included, is on GitHub. {commits} commits · {tests} Go test files · TR/EN · light and dark themes · mobile.",
+      tr: "Geliştirme Aralık 2026'da bitti. Tam uygulama o zamana kadar Azure'da çalıştı; covertgift.msheker.dev artık Vercel'de, uydurma verilerle çalışan sunucusuz bir demo. Go API dahil kodun tamamı GitHub'da. {commits} commit · {tests} Go test dosyası · TR/EN · açık ve koyu tema · mobil.",
     },
     // {commits} and {tests} above: live from GitHub (src/lib/github.ts), these when it can't be reached
     stats: { repo: "CovertGift", commits: 127, goTestFiles: 40 },
@@ -96,6 +96,7 @@ export const cases: CaseStudy[] = [
       ],
     },
     // Source: the CovertGift repo (frontend/nginx.conf.template, backend/, docs/AZURE.md), 2026-11-20.
+    // The full app as it ran on Azure, shut down 2026-12-19; the Vercel demo has no server (D-022).
     architecture: {
       client: {
         name: "Browser",
@@ -105,7 +106,7 @@ export const cases: CaseStudy[] = [
       },
       edgeIn: { en: "HTTPS · SSE", tr: "HTTPS · SSE" },
       env: {
-        label: { en: "Azure Container Apps · Poland Central", tr: "Azure Container Apps · Poland Central" },
+        label: { en: "Azure Container Apps · Poland Central · until Dec 2026", tr: "Azure Container Apps · Poland Central · Aralık 2026'ya kadar" },
         icon: "azure",
         front: {
           name: "covertgift-web",

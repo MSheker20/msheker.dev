@@ -84,6 +84,11 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
                 {t.live}
               </a>
             )}
+            {project.links.demo && (
+              <a className="btn" href={project.links.demo}>
+                {t.demo}
+              </a>
+            )}
             {project.links.repo && (
               <a className="btn btn-ghost" href={project.links.repo}>
                 {t.repo}

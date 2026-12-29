@@ -54,10 +54,10 @@ just coding.
 
 ## 6. Vaka çalışmaları (ham metin)
 
-### 01 · CovertGift ✅ (EN ve TR, 2026-11-20)
+### 01 · CovertGift ✅ (EN ve TR, 2026-11-20) · kapanış metinleri 🟡 onay bekliyor (2026-12-29)
 **Tek satır:** Group gift planner that keeps the surprise safe: the recipient can't see a thing, enforced by the server.
 
-**Rol:** Solo, tasarımdan dağıtıma. **Süre:** 2026-10-03 → devam ediyor. **Canlı:** covertgift.msheker.dev
+**Rol:** Solo, tasarımdan dağıtıma. **Süre:** 2026-10-03 → 2026-12-19. **Demo:** covertgift.msheker.dev
 
 **Problem.** Ortak hediye WhatsApp gruplarında planlanıyor. Linkler kayboluyor, bütçe belirsiz kalıyor, ve en kötüsü sürpriz kolayca bozuluyor.
 
@@ -65,9 +65,9 @@ just coding.
 1. **Anti-Spoiler sunucuda.** Hedef kişi gruba ve fikirlere ait her uçta `403` alıyor; davet linki dahil. Kurallar gerçek router ve PostgreSQL ile çalışan entegrasyon testleriyle korunuyor. → *İmza anı: canlı terminal logu.*
 2. **Link önizleme, inatçı linklere karşı.** Trendyol'un kısa linki ürün yerine bir Adjust takip sayfasında duruyordu. Yönlendirme parametresini çözüp gerçek sayfaya ikinci bir istek attım; fiyat için JSON-LD yedeği ekledim. Sunucu kullanıcının verdiği URL'ye gittiği için SSRF koruması kurdum: alan adı izin listesi, özel IP engeli, boyut ve yönlendirme sınırı.
 3. **Canlı ama sızdırmayan güncellemeler.** SSE olayı veri taşımaz, sadece "değişti" der; istemci veriyi zaten korunan uçlardan yeniden çeker. Böylece canlılık, yetki kurallarını delmiyor.
-4. **Maliyet bilinci.** Azure Container Apps; kullanılmadığında ortamı kapatıp açtım, soğuk başlangıç için "sunucu uyanıyor" ekranı ekledim.
+4. **Maliyet bilinci.** Tam uygulama Azure Container Apps üzerinde çalıştı; kullanılmadığında ortamı kapatıp açtım, soğuk başlangıç için "sunucu uyanıyor" ekranı ekledim.
 
-**Sonuç (gerçek rakamlar):** canlıda · 127 commit · 40 Go test dosyası · TR/EN · açık ve koyu tema · mobil.
+**Sonuç (gerçek rakamlar):** Geliştirme Aralık 2026'da bitti; tam uygulama o zamana kadar Azure'da çalıştı, bugün Vercel'de sunucusuz demo · 127 commit · 40 Go test dosyası · TR/EN · açık ve koyu tema · mobil.
 **Yığın:** Go 1.27 · Gin · GORM · PostgreSQL 17 · React 19 · TypeScript · TanStack Query · Tailwind 4 · SSE · Gemini · Docker · nginx · Azure Container Apps
 **Görseller:** CovertGift reposundaki `docs/screenshots/` (5 adet)
 

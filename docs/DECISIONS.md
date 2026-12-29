@@ -17,7 +17,7 @@ Siteye özgü skill'ler global yerine `.claude/skills/` altında duruyor, kaynak
 Varsayılan dil İngilizce, Türkçe `/tr` altında. `next-intl` ile baştan kurulacak. CovertGift de iki dilli olduğu için tutarlı.
 
 ## D-005 ✅ Barındırma: Vercel (2026-11-20)
-✅ Alan adı msheker.dev zaten kullanıcıda; DNS Cloudflare'de, `covertgift.msheker.dev` Azure'a gidiyor.
+✅ Alan adı msheker.dev zaten kullanıcıda; DNS Cloudflare'de, `covertgift.msheker.dev` Azure'a gidiyordu (2026-12-19'dan beri Vercel'deki demoya, D-022).
 ✅ Site Vercel'de; DNS Cloudflare'de kalır, `msheker.dev` kök alan adı Vercel'e yönlendirilir. Her değişiklikte önizleme linki.
 
 ## D-006 ✅ Analitik: Vercel Analytics (2026-11-20)
@@ -119,3 +119,9 @@ Simple Icons v16.38.0 (CC0) path'leri `src/content/brand-icons.ts`'e kopyalandı
 ## D-021 ✅ F1 köşesi ve okuma çubuğu (2026-11-20)
 - **F1 kartı:** Hakkımda bölümünde biyografinin yanında (mobilde altında) terminal kartı: sıradaki yarış (ad, tur, Denizli saatiyle başlangıç, "in 1d 9h") ve son yarışın podyumu. Veri: açık Jolpica API (Ergast'ın devamı, anahtarsız), `src/lib/f1.ts`, saatte bir yenilenir; gelmezse kart hiç görünmez. Saat ve geri sayım tarayıcıda hesaplanır. Çıktı İngilizce (kabuk dili, 404 ile aynı).
 - **Okuma çubuğu:** Vaka sayfalarında yüzen navbarın alt kenarında 2 px accent çizgi; saf CSS kaydırma zaman çizelgesi (`animation-timeline: scroll(root)`). Desteklemeyen tarayıcıda (Firefox) görünmez. "Hareketi azalt"ta da görünür: süs değil, durum göstergesi (2026-11-20 düzeltmesi). F1 kartı büyütüldü: masaüstünde sağ sütunu başlığın hizasından itibaren kaplar (460 px), geri sayım kartın başlığıdır.
+
+## D-022 ✅ CovertGift: kapandı, Azure geçmişi kalıyor (2026-12-29)
+Geliştirme durdu ve Azure 2026-12-19'da silindi; `covertgift.msheker.dev` artık Vercel'de sunucusuz bir demo. Kullanıcı kararı: site ve CV bunu söyler, ama projenin bir dönem Azure'da çalıştığı bilgisi silinmez.
+- Süre "Ekim → Aralık 2026"; mimari diyagramı Azure'daki hâliyle durur, etiketi "Aralık 2026'ya kadar".
+- Buton "Demoyu dene": `projects.ts` → `links.demo` (canlı uygulamalarda `links.live`).
+- Azure yığın etiketlerinde ve CV yetkinliklerinde kalır.
