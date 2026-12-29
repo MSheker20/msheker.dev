@@ -64,8 +64,8 @@ export const languages = [
 // ---- PDF CV only (ATS one-page standard, D-013). Source: docs/CONTENT.md §1, §4 and docs/COPY.md §6.
 
 export const cvSummary = {
-  en: "Third-year Computer Engineering student at Pamukkale University. Builds web apps end to end, from the API to the interface, and deploys them, using AI coding tools throughout development. Live projects: CovertGift, a tested, bilingual full-stack app on Azure; AlterF1, a Spring Boot and React app that replays every F1 season under historical points systems; and Sorla, a real-time multi-screen quiz platform.",
-  tr: "Pamukkale Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisi. Web uygulamalarını API'den arayüze uçtan uca, geliştirme boyunca AI kodlama araçlarıyla yazıyor ve canlıya alıyor. Canlıdaki projeleri: Azure'da çalışan, testli ve iki dilli full-stack uygulama CovertGift; her F1 sezonunu tarihi puanlama sistemleriyle yeniden hesaplayan Spring Boot + React uygulaması AlterF1 ve çok ekranlı canlı bilgi yarışması platformu Sorla.",
+  en: "Third-year Computer Engineering student at Pamukkale University. Builds web apps end to end, from the API to the interface, and deploys them, using AI coding tools throughout development. Projects: CovertGift, a tested, bilingual full-stack app that ran on Azure, now a demo; AlterF1 (live), a Spring Boot and React app that replays every F1 season under historical points systems; and Sorla (live), a real-time multi-screen quiz platform.",
+  tr: "Pamukkale Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisi. Web uygulamalarını API'den arayüze uçtan uca, geliştirme boyunca AI kodlama araçlarıyla yazıyor ve canlıya alıyor. Projeleri: bir dönem Azure'da çalışan, şimdi demosu yayında olan full-stack uygulama CovertGift; canlıda olan, her F1 sezonunu tarihi puanlama sistemleriyle yeniden hesaplayan Spring Boot + React uygulaması AlterF1 ve çok ekranlı bilgi yarışması platformu Sorla.",
 };
 
 type L = { en: string; tr: string };
@@ -75,13 +75,13 @@ export const cvProjects: CvProject[] = [
   {
     name: "CovertGift",
     role: { en: "Solo developer, AI-assisted", tr: "Tek geliştirici, AI destekli" },
-    period: { en: "Oct 2026 – present", tr: "Ekim 2026 – devam ediyor" },
+    period: { en: "Oct 2026 – Dec 2026", tr: "Ekim 2026 – Aralık 2026" },
     link: "covertgift.msheker.dev",
     stack: ["Go", "Gin", "PostgreSQL", "React", "TypeScript", "SSE", "Docker", "Azure Container Apps"],
     bullets: [
       {
-        en: "Group gift planner, live in production: 127 commits, 40 Go test files, Turkish and English, light and dark themes.",
-        tr: "Ortak hediye planlayıcı, canlıda: 127 commit, 40 Go test dosyası, Türkçe ve İngilizce, açık ve koyu tema.",
+        en: "Group gift planner, live on Azure until December 2026, now a demo: 127 commits, 40 Go test files, TR/EN.",
+        tr: "Ortak hediye planlayıcı; Aralık 2026'ya dek Azure'daydı, şimdi demo: 127 commit, 40 Go test dosyası, TR/EN.",
       },
       {
         en: "Anti-Spoiler enforced on the server: the recipient gets 403 on every route, guarded by integration tests against a real PostgreSQL.",

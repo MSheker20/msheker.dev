@@ -9,7 +9,8 @@ export type Project = {
   featured: boolean;
   summary: Record<Locale, string>;
   stack: string[];
-  links?: { live?: string; repo?: string };
+  /** demo: the link opens a demo, not the full app */
+  links?: { live?: string; demo?: string; repo?: string };
 };
 
 export const projects: Project[] = [
@@ -17,14 +18,14 @@ export const projects: Project[] = [
     slug: "covertgift",
     name: "CovertGift",
     year: "2026",
-    status: "live",
+    status: "archive",
     featured: true,
     summary: {
       en: "Group gift planner. The person getting the gift can’t see a thing, and the server enforces it: every route answers them 403.",
       tr: "Ortak hediye planlayıcı. Hediye alınan kişi hiçbir şey göremez ve bunu sunucu sağlar: her uç ona 403 döner.",
     },
     stack: ["Go", "PostgreSQL", "React", "SSE", "Azure"],
-    links: { live: "https://covertgift.msheker.dev", repo: "https://github.com/MSheker20/CovertGift" },
+    links: { demo: "https://covertgift.msheker.dev", repo: "https://github.com/MSheker20/CovertGift" },
   },
   {
     slug: "alterf1",
