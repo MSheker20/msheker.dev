@@ -44,7 +44,12 @@
   "pages": {
     "work": {
       "label": "01 / İşler",
-      "title": "Yaptığım ve canlıya aldığım şeyler."
+      "title": "Yaptığım ve canlıya aldığım şeyler.",
+      "open": "Projeyi incele",
+      "live": "Canlı",
+      "demo": "Demo",
+      "screens": "Sorla ekranları",
+      "sorla": "Sınıfta, salonda, sahnede canlı grup yarışması. Gruplar telefonlarından cevaplar, sorular salon ekranında görünür."
     },
     "about": {
       "label": "02 / Hakkımda",
@@ -97,6 +102,21 @@
       "repo": "Kodu incele",
       "back": "Tüm işler",
       "wip": "devam ediyor"
+    },
+    "sorla": {
+      "title": "Bu projeyi yarışarak tanıyın.",
+      "intro": "Sorla sınıfta, salonda, sahnede oynanan canlı bir grup yarışması. Beş soruda ne yaptığını görün.",
+      "quiz": "Yarışma",
+      "question": "Soru {n}",
+      "points": "{n} puan",
+      "pick": "Bir şık seçin.",
+      "right": "Doğru, +10 puan.",
+      "wrong": "Bu sefer olmadı. Doğru cevap {a}.",
+      "correct": "doğru cevap",
+      "next": "Sonraki soru",
+      "again": "Baştan oyna",
+      "screens": "Ekranlar",
+      "features": "Özellikler"
     }
   },
   "notFound": {

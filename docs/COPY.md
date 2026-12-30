@@ -119,3 +119,14 @@ Kaynak: `src/i18n/dictionaries/{en,tr}.json` → `palette`. Komutların kendisi 
 | İpucu (yalnız masaüstü) | ↑↓ move · enter run · esc close | ↑↓ gez · enter çalıştır · esc kapat |
 | Footer saati | local time | yerel saat |
 | Açıklamalar | Back to the start · Projects · About me · Education, experience, skills · Email and profiles · CovertGift case study · AlterF1 case study · Download the PDF CV · Light theme · Dark theme · Follow the system theme · Switch to Türkçe · Pause or play motion · Write an email · GitHub profile · LinkedIn profile | Başa dön · Projeler · Hakkımda · Eğitim, deneyim, yetkinlikler · E-posta ve profiller · CovertGift vaka çalışması · AlterF1 vaka çalışması · PDF CV'yi indir · Açık tema · Koyu tema · Sistem temasını kullan · Switch to English · Hareketi durdur ya da başlat · E-posta yaz · GitHub profili · LinkedIn profili |
+
+## 10. Sorla sayfası ve projeler bölümü ✅ yayın onayı (2026-12-30)
+Kaynak: `src/content/sorla.ts` (sorular, özellikler, ekran adları) ve `src/i18n/dictionaries/{en,tr}.json` → `pages.work`, `pages.sorla`. Olgular Sorla reposundan (PROJECT_CONTEXT.md, changelog.ts, yardım sayfası). Yarışmayı yöneten kişiye Türkçede "sunucu" denmez; bilgisayar sunucusuyla karışıyor.
+
+| Soru (TR) | Cevap |
+|---|---|
+| Gruplar soruları nereden cevaplar? | Kendi telefonlarından |
+| Bir oyuna PIN ile en çok kaç grup katılabilir? | 100 |
+| Büyük finalde, son üç soruda ne gizlenir? | Puanlar |
+| Sorla kaç hazır temayla gelir? | 7 |
+| Yarışma nereden yönetilir? | Bilgisayardan, telefondan ya da ikisinden |

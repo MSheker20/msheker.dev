@@ -27,7 +27,7 @@ npm run dev          # http://localhost:3000
 ```
 src/app/[lang]/         pages: home, work, work/[slug], about, cv, cv/document (PDF source), contact
 src/components/         header, footer, floating settings, terminals, motion
-src/content/            site.ts (identity, links) · cv.ts (CV data) · projects.ts · cases.ts
+src/content/            site.ts (identity, links) · cv.ts (CV data) · projects.ts · cases.ts · sorla.ts
 src/i18n/               locales, dictionaries/en.json + tr.json, SEO helpers
 src/app/globals.css     design tokens (see docs/DESIGN.md) and the PDF CV styles
 public/cv/              the committed PDF CVs and their source hash

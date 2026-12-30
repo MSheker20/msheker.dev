@@ -3,20 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TypedTerminal } from "@/components/typed-terminal";
-import { cases, getCase, type CaseStudy } from "@/content/cases";
+import { getCase, type CaseStudy } from "@/content/cases";
 import { projects } from "@/content/projects";
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { alternates } from "@/i18n/seo";
 import { BrandList } from "@/components/brand-icon";
 import { ArchitectureDiagram } from "@/components/architecture";
+import { SorlaPage } from "@/components/sorla-page";
 import { SpoilerDemo } from "@/components/spoiler-demo";
 import { CodeExcerpt } from "@/components/code-excerpt";
 import { getRepoStats } from "@/lib/github";
 import { ViewTransition } from "react";
 
 export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
@@ -31,10 +32,11 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
   const { slug } = await params;
   const study = getCase(slug);
   const project = projects.find((p) => p.slug === slug);
-  if (!study || !project) notFound();
-
   const dict = await getDictionary();
   const locale = await getLocale();
+  if (project?.slug === "sorla") return <SorlaPage dict={dict} locale={locale} project={project} />;
+  if (!study || !project) notFound();
+
   const t = dict.pages.case;
   const [lead, ...rest] = study.shots ?? [];
   const stats = study.stats && ((await getRepoStats(study.stats.repo)) ?? study.stats);

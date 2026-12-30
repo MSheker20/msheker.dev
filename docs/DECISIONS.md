@@ -125,3 +125,10 @@ Geliştirme durdu ve Azure 2026-12-19'da silindi; `covertgift.msheker.dev` artı
 - Süre "Ekim → Aralık 2026"; mimari diyagramı Azure'daki hâliyle durur, etiketi "Aralık 2026'ya kadar".
 - Buton "Demoyu dene": `projects.ts` → `links.demo` (canlı uygulamalarda `links.live`).
 - Azure yığın etiketlerinde ve CV yetkinliklerinde kalır.
+
+## D-023 ✅ Projeler kendi tasarımıyla, Sorla önde (2026-12-30)
+Üç prototip denendi (A Sahne, B Vitrin, C Ustalık). Kullanıcı kararı: projeler ekranı B, Sorla sayfası A; ikisi harmanlandı.
+- **Projeler bölümü** (ana sayfa ve `/work`, `ProjectSection`): terminal kartlarının yerine Sorla büyük ve beş gerçek ekranıyla, altında AlterF1 ve CovertGift kendi renk ve logolarıyla. Sıra: Sorla, AlterF1, CovertGift.
+- **`/work/sorla`** (`SorlaPage`, veri `src/content/sorla.ts`): kâğıt zemin, oynanabilir beş soru, ekran galerisi, özellikler. Diğer vaka sayfaları aynı kaldı.
+- **"Kararlar" değil "özellikler":** teknik karar soruları kaldırıldı; sorular ve liste ziyaretçinin göreceği özellikleri anlatır.
+- Tek palet ve tek yazı tipi kuralına istisna, DESIGN.md §9'da.

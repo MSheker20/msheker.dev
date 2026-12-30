@@ -92,7 +92,6 @@ Kurallar:
 | Alt çizgi | soldan çizilir, 0.35s |
 | Ok | hover'da +3px |
 | İsim şeridi | 70px/sn; kaydırma yönüne döner, hızı en fazla 7×, her karede ×0.92 söner |
-| API logu | 1.5 sn'de bir satır, en fazla 13 satır; hover/focus'ta durur |
 | Terminal yazımı | karakter başına 38 ms + 0–30 ms rastgele; satır arası 380 ms; döngü arası 2.6 sn |
 | ASCII portre | satır başına 22 ms, 350 ms gecikmeyle başlar |
 | İmleç | 1.1 sn, kesik yanıp söner |
@@ -124,10 +123,9 @@ Faz 10 hareketleri (2026-11-20):
 | `PixelWordmark` | `shared.js` `pixelWord()` |
 | `TerminalWindow` (bar + body) | `shared.css` `.term` |
 | `TypedTerminal` | `shared.js` `typeTerminal()` |
-| `ApiLog` | v4 log betiği |
 | `AsciiPortrait` | v4 portre + `design/tools/ascii.py` |
 | `NameMarquee` | `shared.js` `marquee()` |
-| `ProjectCard` | v4 `.project` |
+| `ProjectSection`, `SorlaShow`, `SorlaQuiz`, `SorlaPage` | §9 (D-023) |
 | `Button` (solid / ghost) | `shared.css` `.btn` |
 
 ## 8. PDF CV belgesi (D-013)
@@ -142,3 +140,27 @@ Site token'larının dışında kalan tek yüzey; ATS standardı için bilinçli
 | İsim | 20 pt kalın |
 | Bölüm başlığı | 10.5 pt kalın, büyük harf, altında 1 px çizgi |
 | İletişim satırı | 9 pt, `#333333`, ayraç ` | ` |
+
+## 9. Ürün kimlikleri (D-023)
+
+Tek palet, tek yazı tipi kuralının bilinçli istisnası: projeler bölümü ve Sorla sayfası ürünün kendi rengini taşır. Başka yerde kullanılmaz.
+
+| Ürün | Renkler | Nerede |
+|---|---|---|
+| Sorla | logo ve buton `#c73700`; zeminler `oklch(.72 .13 48)`, `oklch(.5 .15 240)`, `oklch(.5 .12 167)`, `#e2d9c6`, `#1a1510` | projeler bölümü, `/work/sorla` |
+| AlterF1 | `#08090b`, `#ff2e2e`, `#eceef1` | projeler bölümü |
+| CovertGift | `#2f5bff`, `#ffc93c`, beyaz | projeler bölümü |
+
+**Sorla sayfası** site token'larını ezer (`globals.css` → `:root:has(.sorla-page…)`), böylece header ve footer da aynı kâğıda geçer:
+
+| Token | Açık | Koyu |
+|---|---|---|
+| `--bg` · `--surface` | `#f6efe3` · `#ebe4d4` | `#18130b` · `#272118` |
+| `--ink` · `--muted` · `--line` | `#1a1510` · `#5c5449` · `#c4bba9` | `#f1ebdf` · `#b8afa1` · `#494137` |
+| `--accent` · `--accent-ink` · `--on-accent` | `#c73700` · `#ad3000` · `#ffffff` | `#f8803a` · `#f8803a` · `#18130b` |
+| `--right` · `--on-right` | `#0b6b3f` · `#f6f1e8` | `#5fd68f` · `#18130b` |
+
+- Metin kontrastı en az 5.1 (hesaplandı, 2026-12-30).
+- Yazı: Archivo (değişken, genişlik ekseni), yalnızca bu sayfada yüklenir. Logolar çizim (`wordmarks.tsx`), font yüklemez.
+- Şekil: 2–3px mürekkep kenar, 10–18px köşe, bulanık olmayan ofset gölge (4 · 5 · 10px).
+- Hareket: ekran değişimi 0.22–0.26 sn giriş, 0.16 sn çıkış; basınca 3px. Döngü yok.

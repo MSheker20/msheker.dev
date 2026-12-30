@@ -44,7 +44,12 @@
   "pages": {
     "work": {
       "label": "01 / Work",
-      "title": "Things I built and shipped."
+      "title": "Things I built and shipped.",
+      "open": "View the project",
+      "live": "Live",
+      "demo": "Demo",
+      "screens": "Sorla's screens",
+      "sorla": "A live team quiz for classrooms, halls and stages. Groups answer on their phones, the questions go up on the big screen."
     },
     "about": {
       "label": "02 / About",
@@ -97,6 +102,21 @@
       "repo": "View the code",
       "back": "All work",
       "wip": "in progress"
+    },
+    "sorla": {
+      "title": "Get to know this project by playing it.",
+      "intro": "Sorla is a live team quiz for classrooms, halls and stages. See what it does in five questions.",
+      "quiz": "Quiz",
+      "question": "Question {n}",
+      "points": "{n} points",
+      "pick": "Pick an answer.",
+      "right": "Correct, +10 points.",
+      "wrong": "Not this time. The answer is {a}.",
+      "correct": "correct answer",
+      "next": "Next question",
+      "again": "Play again",
+      "screens": "Screens",
+      "features": "Features"
     }
   },
   "notFound": {
