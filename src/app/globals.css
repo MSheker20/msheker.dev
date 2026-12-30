@@ -837,3 +837,353 @@ footer:hover .footer-mark {
   html, body { background: #ffffff !important; }
   .cv-doc { margin: 0; padding: 0; max-width: none; }
 }
+
+/* ---- project section (project-section.tsx, sorla-show.tsx): a tab list beside a picture on its mat */
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.show-side,
+.show-tabs {
+  display: flex;
+  flex-direction: column;
+}
+.show-tabs {
+  margin-top: auto;
+}
+.show-tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.show-tab small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.show-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.show-tab[aria-pressed="true"] small {
+  color: color-mix(in srgb, var(--bg) 82%, var(--ink));
+}
+.show-tab:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .show-tab[aria-pressed="false"]:hover {
+    background: var(--surface);
+  }
+}
+.show-mat {
+  display: grid;
+  place-items: center;
+  min-height: 620px;
+  padding: clamp(20px, 3vw, 44px);
+  transition: background-color 0.26s ease;
+}
+/* pictures share one cell; the outgoing one leaves faster than the next arrives */
+.show-pic {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 44px);
+  width: 100%;
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out-soft);
+}
+.show-pic[data-on="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s 0.16s;
+}
+.show-screen,
+.show-phone {
+  height: auto;
+  border: 3px solid #1a1510;
+  border-radius: 10px;
+  box-shadow: 8px 8px 0 #1a1510;
+}
+.show-screen {
+  width: 100%;
+}
+.show-phone {
+  width: 36%;
+  max-width: 240px;
+  border-width: 5px;
+  border-radius: 26px;
+}
+@media (max-width: 979.98px) {
+  .show {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .show-mat {
+    min-height: 0;
+  }
+  .show-screen,
+  .show-phone {
+    box-shadow: 5px 5px 0 #1a1510;
+  }
+  .show-phone {
+    border-radius: 18px;
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ink);
+}
+.product-crop {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.product-crop img {
+  width: 88%;
+  height: auto;
+  margin: 9% auto 0;
+  border-radius: 8px 8px 0 0;
+  transition: transform 0.26s var(--ease-out-soft);
+}
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+.product-link:focus-visible {
+  outline-color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .product-crop img {
+    transform: translateY(-8px);
+  }
+  .product-link:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---- Sorla (sorla-page.tsx): its page wears the product's own paper and ink, chrome included.
+   Values from Sorla's docs/DESIGN.md §3.1; dark is its "ink" theme. An exception to the one-palette
+   rule (docs/DESIGN.md §9, D-023). Next keeps the page you left in the DOM, hidden with an inline
+   display: none (React Activity), so a hidden Sorla page must not count. */
+:root:has(.sorla-page:not([style*="display: none"])) {
+  --bg: #f6efe3;
+  --surface: #ebe4d4;
+  --ink: #1a1510;
+  --muted: #5c5449;
+  --line: #c4bba9;
+  --accent: #c73700;
+  --accent-ink: #ad3000;
+  --on-accent: #ffffff;
+  --right: #0b6b3f;
+  --on-right: #f6f1e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.sorla-page:not([style*="display: none"])) {
+    --bg: #18130b;
+    --surface: #272118;
+    --ink: #f1ebdf;
+    --muted: #b8afa1;
+    --line: #494137;
+    --accent: #f8803a;
+    --accent-ink: #f8803a;
+    --on-accent: #18130b;
+    --mark-edge: #f1ebdf;
+    --right: #5fd68f;
+    --on-right: #18130b;
+  }
+}
+:root[data-theme="dark"]:has(.sorla-page:not([style*="display: none"])) {
+  --bg: #18130b;
+  --surface: #272118;
+  --ink: #f1ebdf;
+  --muted: #b8afa1;
+  --line: #494137;
+  --accent: #f8803a;
+  --accent-ink: #f8803a;
+  --on-accent: #18130b;
+  --mark-edge: #f1ebdf;
+  --right: #5fd68f;
+  --on-right: #18130b;
+}
+:root:has(.sorla-page:not([style*="display: none"])) body {
+  background: var(--bg);
+}
+.sorla-page {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 17px;
+}
+.sorla-title,
+.sorla-heading {
+  margin-bottom: 0;
+  font-stretch: 114%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.sorla-title {
+  max-width: 15ch;
+  font-size: clamp(36px, 5.4vw, 80px);
+}
+.sorla-heading {
+  margin-top: 0;
+  margin-bottom: 32px;
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+.quiz {
+  margin-top: 56px;
+  padding: clamp(18px, 3.4vw, 48px);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.quiz-step {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-step[aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.quiz-question {
+  max-width: 24ch;
+  min-height: 2.2em;
+  margin: 28px 0;
+  font-stretch: 108%;
+  font-size: clamp(27px, 3.5vw, 50px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  outline: none; /* focused from script only, to move the reading point */
+}
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 88px;
+  padding: 14px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out-soft), opacity 0.2s ease, background-color 0.16s ease;
+}
+.quiz-option:not([data-result]):active {
+  transform: translate(3px, 3px);
+}
+.quiz-option[data-result] {
+  cursor: default;
+}
+.quiz-option[data-result="right"] {
+  background: var(--right);
+  color: var(--on-right);
+}
+.quiz-option[data-result="mine"] {
+  border-style: dashed;
+  box-shadow: none;
+}
+.quiz-option[data-result="rest"] {
+  opacity: 0.5;
+}
+.quiz-key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 68px;
+  height: 48px;
+  border-radius: 8px;
+  color: #f6f1e8;
+  font-size: 22px;
+  font-weight: 800;
+}
+.quiz-key-0 { background: oklch(0.5 0.15 240); }
+.quiz-key-1 { background: oklch(0.5 0.15 48); }
+.quiz-key-2 { background: oklch(0.5 0.15 167); }
+.quiz-key-3 { background: oklch(0.5 0.15 335); }
+.stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding-inline: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out-soft), box-shadow 0.16s var(--ease-out-soft);
+}
+.stamp-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.stamp-btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.show-stamp {
+  overflow: hidden;
+  border-width: 3px;
+  border-radius: 18px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.show-stamp .show-tabs {
+  flex: 1;
+  margin-top: 0;
+}
+.show-stamp .show-tab {
+  flex: 1;
+  border-color: var(--ink);
+  border-top-width: 2px;
+  font-size: 19px;
+  font-weight: 700;
+}
+.show-stamp .show-tab:first-child {
+  border-top: 0;
+}
+.show-stamp .show-tab small {
+  font-size: 15px;
+  font-weight: 400;
+}
+@media (min-width: 980px) {
+  .show-stamp .show-side {
+    border-right: 3px solid var(--ink);
+  }
+}
+@media (max-width: 979.98px) {
+  .show-stamp .show-mat {
+    order: -1;
+    border-bottom: 3px solid var(--ink);
+  }
+}
+@media (max-width: 640px) {
+  .quiz,
+  .show-stamp {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}

@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { PixelWordmark } from "@/components/pixel-wordmark";
 import { brandIconFor } from "@/content/brand-icons";
-import { cases } from "@/content/cases";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { locales } from "@/i18n/config";
@@ -13,7 +12,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) => cases.map((c) => ({ lang, slug: c.slug })));
+  return locales.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug })));
 }
 
 // Per-project share card, same language as the site card ([lang]/opengraph-image.tsx): dark ground,

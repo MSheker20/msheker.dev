@@ -83,6 +83,11 @@ Sonra:
 - [x] GitHub aktivite ısı haritası + canlı repo verisi (2026-11-20, D-016) (elle yazılı commit/test sayılarının yerine)
 - [x] Güvenlik başlıkları (HSTS, CSP…) ve Dependabot (2026-11-20, D-017)
 
+## Faz 11 · Projeler kendi tasarımıyla (2026-12-30, kullanıcı isteği)
+- [x] Üç prototip, yön seçimi: B projeler ekranı + A Sorla sayfası (D-023)
+- [x] Projeler bölümü ve `/work/sorla`, EN + TR, açık + koyu tema
+- [ ] Metin onayı (COPY.md §10) ve yayın
+
 ## Faz 8 · Bakım (sürekli)
 - Yeni proje: `src/content/projects.ts` + `src/content/cases.ts`'e kayıt, görseller `public/work/<slug>/`
 - CV güncelleme: `src/content/cv.ts` düzenle, `npm run cv:pdf` çalıştır, PDF'leri commit'le (unutulursa CI `cv:check` ile kırmızı yanar)
